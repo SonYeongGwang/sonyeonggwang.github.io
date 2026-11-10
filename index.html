@@ -1,270 +1,367 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-    <title>YeongGwang Son</title>
-
-    <meta name="author" content="YeongGwang Son">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YeongGwang Son</title>
+    <meta name="author" content="YeongGwang Son">
+    <meta name="description" content="YeongGwang Son, PhD candidate at Robotics Innovatory, Sungkyunkwan University. Research on robotic grasping and manipulation.">
+
+    <!-- Apply the saved (or system) color theme before first paint -->
+    <script>
+      (function () {
+        var theme = null;
+        try { theme = localStorage.getItem("theme"); } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+
+    <!-- Fonts & icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.1/css/academicons.min.css">
+
     <link rel="stylesheet" type="text/css" href="stylesheet.css">
-    
   </head>
 
   <body>
-    <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr style="padding:0px">
-        <td style="padding:0px">
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr style="padding:0px">
-              <td style="padding:2.5%;width:63%;vertical-align:middle">
-                <p class="name" style="text-align: center;">
-                  YeongGwang Son
-                </p>
-                <p>Hi there! I'm a PhD candidate at <a href="https://mecha.skku.ac.kr/roboticsinnovatory/">Robotics Innovatory, Sungkyunkwan University</a>, South Korea, under the supervision of <a href="https://scholar.google.co.kr/citations?user=EDrjHWsAAAAJ&hl=ko">Prof.Hyouk Ryeol Choi</a></p>
-
-                <p>My research is mainly focused on robotic grasping and manipulation. I'm interested in developing algorithms that enable robots to autonomously manipulate objects in unstructured environments and physically interact with their surroundings.</p>
-
-                </p>
-                <p style="text-align:center">
-                  <a href="mailto:syoungk20@gmail.com">Email</a> &nbsp;/&nbsp;
-                  <a href="data/cv.pdf">CV</a> &nbsp;/&nbsp;
-                  <a href="https://scholar.google.com/citations?user=uyP0EIQAAAAJ&hl=ko&oi=ao">Scholar</a> &nbsp;/&nbsp;
-                  <a href="https://github.com/SonYeongGwang">Github</a>
-                </p>
-              </td>
-              <td style="padding:2.5%;width:37%;max-width:37%">
-                <a href="images/yeonggwang.jpg"><img style="width:100%;max-width:100%;object-fit: cover; border-radius: 50%;" alt="profile photo" src="images/yeonggwang.jpg" class="hoverZoomLink"></a>
-              </td>
-            </tr>
-          </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-              <tr>
-              <td style="padding:16px;width:100%;vertical-align:middle">
-                <h2>Research</h2>
-              </td>
-            </tr>
-          </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-
-
-
-    <tr onmouseout="fusion_stop()" onmouseover="fusion_start()">
-      <td style="padding:16px;width:20%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='fusion_image'><video  width=100% muted autoplay loop>
-          <source src="images/fusion_2.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='images/fusion.png' width=100%>
+    <!-- Nav bar -->
+    <header>
+      <nav class="navbar" aria-label="Main">
+        <div class="container">
+          <ul class="nav-links">
+            <li class="hide-sm"><a href="#about">About</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#awards">Awards</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="data/cv.pdf" target="_blank" rel="noopener">CV</a></li>
+          </ul>
+          <button id="theme-toggle" type="button" title="Change theme" aria-label="Toggle dark mode">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun"></i>
+          </button>
         </div>
-        <script type="text/javascript">
-          function fusion_start() {
-            document.getElementById('fusion_image').style.opacity = "1";
-          }
+      </nav>
+    </header>
 
-          function fusion_stop() {
-            document.getElementById('fusion_image').style.opacity = "0";
-          }
-          fusion_stop()
-        </script>
-      </td>
-      <td style="padding:8px;width:80%;vertical-align:middle">
-          <span class="nolinkpapertitle">Enhancing Antipodal Grasping Modalities in Complex Environments Through Learning and Analytical Fusion</span>
-        </a>
-        <br>
-        Tat Hieu Bui,
-        <strong>Yeong Gwang Son</strong>,
-        Juyong Hong,
-        Yong Hyeon Kim,
-        Hyouk Ryeol Choi
-        <br>
-        <strong><em>IEEE Transactions on Automation Science and Engineering (T-ASE)</em></strong>, 2024
-        <br>
-        <a href="https://ieeexplore.ieee.org/abstract/document/10810737">paper</a>
-        <p></p>
-        <p>
-        A deep learning and analytical-based method for generating antipodal grasping cadidates in highly cluttered scenes demonstrating high performance in terms of accuracy, generalization across various scenes and grippers, and rapid computation.
-        </p>
-      </td>
-    </tr>
+    <main class="container" id="about">
+      <!-- About -->
+      <header class="post-header">
+        <h1 class="post-title"><span class="first">YeongGwang</span> Son</h1>
+      </header>
 
+      <article class="clearfix">
+        <div class="profile">
+          <a href="images/yeonggwang.jpg"><img src="images/yeonggwang.jpg" alt="Photo of YeongGwang Son"></a>
+        </div>
 
+        <div class="bio">
+          <p>Hi there! I'm a PhD candidate at <a href="https://mecha.skku.ac.kr/roboticsinnovatory/" target="_blank" rel="noopener">Robotics Innovatory, Sungkyunkwan University</a>, South Korea, under the supervision of <a href="https://scholar.google.co.kr/citations?user=EDrjHWsAAAAJ&amp;hl=ko" target="_blank" rel="noopener">Prof. Hyouk Ryeol Choi</a>.</p>
 
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <div class="one">
-        <img src='images/rgmc.png' width=100%>
+          <p>My research is mainly focused on robotic grasping and manipulation. I'm interested in enabling robots to autonomously manipulate objects in unstructured environments and physically interact with their surroundings.</p>
+
+          <p>To this end, I leverage computer vision, large-scale dataset generation in simulation (e.g., Isaac Sim), and imitation learning, working with both grippers and dexterous hands. More recently, I have become interested in self-improving methods that allow robots to surpass the performance of human demonstrations, as well as contact-rich manipulation using force/torque and tactile sensors.</p>
+        </div>
+
+        <!-- Social -->
+        <div class="social">
+          <div class="contact-icons">
+            <a href="mailto:syoungk20@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="data/cv.pdf" title="CV" target="_blank" rel="noopener"><i class="ai ai-cv"></i></a>
+            <a href="https://scholar.google.com/citations?user=uyP0EIQAAAAJ&amp;hl=ko&amp;oi=ao" title="Google Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a>
+            <a href="https://github.com/SonYeongGwang" title="GitHub" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/yeong-gwang-son-65b15835b" title="LinkedIn" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Research -->
+      <section class="section" id="research">
+        <h2>Research</h2>
+        <ol class="bibliography">
+
+          <li class="bib-item">
+            <div class="bib-preview">
+              <!-- Still: paper Figure 1. Hover: the first (hero) video of the project page, streamed from that site. -->
+              <span class="preview-wrap contain" title="Hover to play">
+                <img src="images/idp_fig1.webp" alt="Interactive Diffusion Policy overview: task execution, obstacle avoidance, and distribution recovery" loading="lazy">
+                <video muted loop playsinline preload="none"><source src="https://interactive-diffusion-policy.github.io/assets/idp-human-interaction-annotated.mp4" type="video/mp4"></video>
+                <span class="preview-play" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div class="bib-body">
+              <div class="title">Interactive Diffusion Policy: Safe Reactive Avoidance through Proximity Sensing in Human-Robot Shared Environments</div>
+              <div class="author"><strong>Yeong Gwang Son*</strong>, Hyunchang Kang*, Youngbin Song, Hyunjoon Cho, Hyouk Ryeol Choi <span class="note">(*equal contribution)</span></div>
+              <div class="periodical"><em>arXiv preprint</em>, 2026</div>
+              <p class="summary">Diffusion Policy for task execution, RMPflow avoidance driven by robot-mounted capacitive proximity sensors, and a Latent Policy Barrier trained on human-guided recovery data, allowing a manipulator to avoid people and obstacles, including occluded and transparent ones, and resume its task in shared workspaces.</p>
+              <div class="links">
+                <!-- When the arXiv version is live, point this to https://arxiv.org/abs/XXXX.XXXXX and rename the label to "arXiv". -->
+                <a class="btn" href="https://interactive-diffusion-policy.github.io/assets/interactive-diffusion-policy.pdf" target="_blank" rel="noopener">Paper</a>
+                <a class="btn" href="https://interactive-diffusion-policy.github.io/" target="_blank" rel="noopener">Project Page</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="bib-item">
+            <div class="bib-preview">
+              <span class="preview-wrap" title="Hover to play">
+                <img src="images/palm.png" alt="PALM-Gripper" loading="lazy" style="object-position: center bottom;">
+                <video muted loop playsinline preload="none"><source src="images/palm.mp4" type="video/mp4"></video>
+                <span class="preview-play" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div class="bib-body">
+              <div class="title">PALM-Gripper: Integrated Gripper with Parallel AdaptabLe Mechanism for Shelf Picking in Logistics</div>
+              <div class="author">Seunghwan Um, <strong>Yeong Gwang Son</strong>, Juyong Hong, Chun Soo Kim, Issac Rhee, Heeyeon Jeong, Hyouk Ryeol Choi</div>
+              <div class="periodical"><em>IEEE Transactions on Mechatronics (TMECH)</em>, 2026</div>
+              <p class="summary">Parallelly adaptable palm mechanism for complementing the suction gripper's compliance in shelf picking tasks.</p>
+              <div class="links">
+                <a class="btn" href="https://ieeexplore.ieee.org/document/11361366" target="_blank" rel="noopener">Paper</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="bib-item">
+            <div class="bib-preview">
+              <span class="preview-wrap" title="Hover to play">
+                <img src="images/RAP.png" alt="Collision-aware bin-picking system" loading="lazy">
+                <video muted loop playsinline preload="none"><source src="images/RAP.mp4" type="video/mp4"></video>
+                <span class="preview-play" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div class="bib-body">
+              <div class="title">Toward Reliable Bin-Picking: Collision-Aware Robotic Design and Control Strategy for Heavily Cluttered Environment</div>
+              <div class="author">Seunghwan Um*, <strong>Yeong Gwang Son*</strong>, Jaeyun Sim, Hyouk Ryeol Choi <span class="note">(*equal contribution)</span></div>
+              <div class="periodical"><em>IEEE Robotics and Automation Practice (RA-P)</em>, 2026</div>
+              <p class="summary">An integrated robotic bin-picking system designed for heavily cluttered environments, combining a multimodality gripper with collision-aware control strategies, successfully validated at the RGMC at ICRA 2024.</p>
+              <div class="links">
+                <a class="btn" href="https://ieeexplore.ieee.org/document/11358698" target="_blank" rel="noopener">Paper</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="bib-item">
+            <div class="bib-preview">
+              <span class="preview-wrap">
+                <img src="images/PnP.png" alt="Plug-and-play shape matching module" loading="lazy">
+              </span>
+            </div>
+            <div class="bib-body">
+              <div class="title">Plug-and-Play Shape Matching Module for Zero-Shot Mesh-Free Grasp Refinement on Unknown Objects</div>
+              <div class="author">Juyong Hong, <strong>Yeong Gwang Son</strong>, Seunghwan Um, Hyouk Ryeol Choi</div>
+              <div class="periodical"><em>IEEE Robotics and Automation Letters (RA-L)</em>, 2025</div>
+              <p class="summary">A training-free and mesh-free plug-and-play shape matching module that refines grasp stability for unknown objects by estimating their geometric centroid from a single RGB-D image.</p>
+              <div class="links">
+                <a class="btn" href="https://ieeexplore.ieee.org/document/11206455" target="_blank" rel="noopener">Paper</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="bib-item">
+            <div class="bib-preview">
+              <span class="preview-wrap" title="Hover to play">
+                <img src="images/fusion.png" alt="Antipodal grasping with learning and analytical fusion" loading="lazy">
+                <video muted loop playsinline preload="none"><source src="images/fusion_2.mp4" type="video/mp4"></video>
+                <span class="preview-play" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div class="bib-body">
+              <div class="title">Enhancing Antipodal Grasping Modalities in Complex Environments Through Learning and Analytical Fusion</div>
+              <div class="author">Tat Hieu Bui, <strong>Yeong Gwang Son</strong>, Juyong Hong, Yong Hyeon Kim, Hyouk Ryeol Choi</div>
+              <div class="periodical"><em>IEEE Transactions on Automation Science and Engineering (T-ASE)</em>, 2024</div>
+              <p class="summary">A deep learning and analytical-based method for generating antipodal grasping candidates in highly cluttered scenes, demonstrating high performance in terms of accuracy, generalization across various scenes and grippers, and rapid computation.</p>
+              <div class="links">
+                <a class="btn" href="https://ieeexplore.ieee.org/abstract/document/10810737" target="_blank" rel="noopener">Paper</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="bib-item">
+            <div class="bib-preview">
+              <span class="preview-wrap">
+                <img src="images/rgmc.png" alt="Hybrid grasping network and gripper" loading="lazy" style="object-position: center top;">
+              </span>
+            </div>
+            <div class="bib-body">
+              <div class="title">Overcoming Heavy Clutter: Utilizing the Hybrid Grasping Network and Gripper</div>
+              <div class="author">Seunghwan Um, <strong>Yeong Gwang Son</strong>, Tat Hieu Bui, Ho Sang Jung, Hyouk Ryeol Choi</div>
+              <div class="periodical"><em>IROS Workshop: Benchmarking via Competitions in Robotic Grasping and Manipulation</em>, 2024</div>
+              <div class="award">&#9733; Best Extended Abstract</div>
+              <p class="summary">A robotic bin-picking system evaluated in the 9th Robotic Grasping and Manipulation Competition (RGMC) at ICRA 2024.</p>
+              <div class="links">
+                <a class="btn" href="https://sites.google.com/view/iros2024-workshop-bench-in-rgm/contributions?authuser=0" target="_blank" rel="noopener">Paper</a>
+                <a class="btn" href="https://www.youtube.com/watch?v=Hg1p_Pgn6PA&amp;list=PLgrOFhA8Ei5zD9Hl4WqrQ8HzIjYoidw21&amp;index=8" target="_blank" rel="noopener">Video</a>
+                <a class="btn" href="https://cse.usf.edu/~yusun/rgmc/2024.html" target="_blank" rel="noopener">Competition</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="bib-item">
+            <div class="bib-preview">
+              <span class="preview-wrap" title="Hover to play">
+                <img src="images/adaptive.png" alt="Adaptive gripper" loading="lazy">
+                <video muted loop playsinline preload="none"><source src="images/adaptive.mp4" type="video/mp4"></video>
+                <span class="preview-play" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div class="bib-body">
+              <div class="title">Development of Adaptive Gripper Enhancing Power Grasp Range and Linearity</div>
+              <div class="author">Issac Rhee, Chun Soo Kim, Heeyeon Jeong, Seung Jae Moon, Seunghwan Um, <strong>Yeong Gwang Son</strong>, Yong Bum Kim, Ho Sang Jung, Hyouk Ryeol Choi</div>
+              <div class="periodical"><em>IEEE Access</em>, 2024</div>
+              <p class="summary">Gripper design that applies a Grasshopper mechanism to improve fingertip movement. It also allows the fingertips to move towards the palm of the gripper after grasping an object, thereby expanding the range of object sizes that can be adaptively grasped.</p>
+              <div class="links">
+                <a class="btn" href="https://ieeexplore.ieee.org/abstract/document/10583863" target="_blank" rel="noopener">Paper</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="bib-item">
+            <div class="bib-preview">
+              <span class="preview-wrap" title="Hover to play">
+                <img src="images/coas.png" alt="CoAS-Net" loading="lazy" style="object-position: center bottom;">
+                <video muted loop playsinline preload="none"><source src="images/coas.mp4" type="video/mp4"></video>
+                <span class="preview-play" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div class="bib-body">
+              <div class="title">CoAS-Net: Context-Aware Suction Network with a Large-Scale Domain Randomized Synthetic Dataset</div>
+              <div class="author"><strong>Yeong Gwang Son</strong>, Tat Hieu Bui, Juyong Hong, Yong Hyeon Kim, Seung Jae Moon, Chun Soo Kim, Issac Rhee, Hansol Kang, Hyouk Ryeol Choi</div>
+              <div class="periodical"><em>IEEE Robotics and Automation Letters (RA-L)</em>, 2024</div>
+              <p class="summary">Unknown object picking in cluttered bin-picking environment with a suction grasp detection neural network trained on a large-scale domain randomized synthetic dataset.</p>
+              <div class="links">
+                <a class="btn" href="https://ieeexplore.ieee.org/abstract/document/10333337" target="_blank" rel="noopener">Paper</a>
+                <a class="btn" href="https://github.com/SonYeongGwang/CoAS-Net" target="_blank" rel="noopener">Code &amp; Dataset</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="bib-item">
+            <div class="bib-preview">
+              <span class="preview-wrap">
+                <img src="images/sixdof.png" alt="6-DoF antipodal grasp planning" loading="lazy" style="object-position: center 40%;">
+              </span>
+            </div>
+            <div class="bib-body">
+              <div class="title">Deep Learning Based 6-DoF Antipodal Grasp Planning From Point Cloud in Random Bin-Picking Task Using Single-View</div>
+              <div class="author">Tat Hieu Bui, <strong>Yeong Gwang Son</strong>, Seung Jae Moon, Quang Huy Nguyen, Issac Rhee, Juyong Hong, Hyouk Ryeol Choi</div>
+              <div class="periodical"><em>IEEE Robotics and Automation Letters (RA-L)</em>, 2023</div>
+              <p class="summary">An approach for grasping unknown objects in bin-picking tasks using an end-to-end method for 6-DoF antipodal grasps.</p>
+              <div class="links">
+                <a class="btn" href="https://ieeexplore.ieee.org/abstract/document/10175572/" target="_blank" rel="noopener">Paper</a>
+              </div>
+            </div>
+          </li>
+
+        </ol>
+      </section>
+
+      <!-- Awards -->
+      <section class="section" id="awards">
+        <h2>Awards</h2>
+        <ol class="bibliography">
+          <li class="bib-item">
+            <div class="bib-preview">
+              <span class="preview-wrap dark">
+                <img src="images/rgmc_logo.png" alt="9th Robotic Grasping and Manipulation Competition logo" loading="lazy" style="object-position: center 12%;">
+              </span>
+            </div>
+            <div class="bib-body">
+              <div class="title"><span class="place">2nd Place</span> in the Competition</div>
+              <div class="author"><strong>Yeong Gwang Son</strong>, Seunghwan Um, Juyong Hong, Chun Soo Kim, Hyouk Ryeol Choi*</div>
+              <div class="periodical"><em>9th Robotic Grasping and Manipulation Competition (RGMC) at ICRA</em>, 2024</div>
+              <p class="summary">We participated in the 9th Robotic Grasping and Manipulation Competition (RGMC) at ICRA 2024 with <a href="https://ieeexplore.ieee.org/document/10306271" target="_blank" rel="noopener">ReC-Gripper</a> and an extended version of <a href="https://ieeexplore.ieee.org/abstract/document/10333337" target="_blank" rel="noopener">CoAS-Net</a>.</p>
+              <div class="links">
+                <a class="btn" href="https://www.irobotnews.com/news/articleView.html?idxno=34929" target="_blank" rel="noopener">News</a>
+                <a class="btn" href="https://cse.usf.edu/~yusun/rgmc/2024.html" target="_blank" rel="noopener">Competition</a>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Projects: add <li class="bib-item"> entries (same markup as Research). Copy the template below. -->
+      <section class="section" id="projects">
+        <h2>Projects</h2>
+        <ol class="bibliography">
+
+          <!-- Template: remove the comment markers and fill in.
+               Thumbnail: any image works (cropped to the 280 x 157 frame); add a <video> + .preview-play to play on hover.
+          <li class="bib-item">
+            <div class="bib-preview">
+              <span class="preview-wrap" title="Hover to play">
+                <img src="images/PROJECT.png" alt="PROJECT TITLE" loading="lazy">
+                <video muted loop playsinline preload="none"><source src="images/PROJECT.mp4" type="video/mp4"></video>
+                <span class="preview-play" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div class="bib-body">
+              <div class="title">PROJECT TITLE</div>
+              <div class="author">Collaborators, <strong>Yeong Gwang Son</strong></div>
+              <div class="periodical"><em>Organization / Funding agency</em>, 2025 &ndash; Present</div>
+              <p class="summary">One-sentence description of the project.</p>
+              <div class="links">
+                <a class="btn" href="#" target="_blank" rel="noopener">Video</a>
+              </div>
+            </div>
+          </li>
+          -->
+
+        </ol>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        &copy; Copyright <span id="year">2026</span> YeongGwang Son.
+        <a href="https://github.com/SonYeongGwang/website" target="_blank" rel="noopener">Source code</a>.
+        Inspired by <a href="https://github.com/jonbarron/jonbarron_website/" target="_blank" rel="noopener">Jon Barron's website</a> and the <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="noopener">al-folio</a> theme.
       </div>
-      <script type="text/javascript">
-      </script>
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://cse.usf.edu/~yusun/rgmc/2024.html">
-        <span class="papertitle">Overcoming Heavy Clutter: Utilizing the Hybrid Grasping Network and Gripper</span>
-      </a>
-      <br>
-      Seunghwan Um, 
-      <strong>Yeong Gwang Son</strong>, 
-      Tat Hieu Bui, 
-      Ho Sang Jung, 
-      Hyouk Ryeol Choi
-      <br>
-      <em><strong>IROS Workshop</strong>: Benchmarking via Competitions in Robotic Grasping and Manipulation</em>, 2024
-      <br>
-      <span class="bestextendedabstract">★Best Extended Abstract</span>
-      <br>
-      <a href="https://cse.usf.edu/~yusun/rgmc/2024.html">competition page</a>
-      /
-      <a href="https://www.youtube.com/watch?v=Hg1p_Pgn6PA&list=PLgrOFhA8Ei5zD9Hl4WqrQ8HzIjYoidw21&index=8">youtube</a>
-      /
-      <a href="https://sites.google.com/view/iros2024-workshop-bench-in-rgm/contributions?authuser=0">paper</a>
-      <p></p>
-      <p>
-      A robotic bin-picking system evaluated in the 9th Robotic Grasping and Manipulation Competition (RGMC) at ICRA 2024.
-      </p>
-    </td>
+    </footer>
 
+    <script>
+      (function () {
+        var root = document.documentElement;
 
+        // Dark / light toggle
+        document.getElementById("theme-toggle").addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("theme", next); } catch (e) {}
+        });
 
-    <tr onmouseout="adaptive_stop()" onmouseover="adaptive_start()">
-      <td style="padding:16px;width:20%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='adaptive_image'><video  width=100% height=100% muted autoplay loop>
-          <source src="images/adaptive.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='images/adaptive.png' width="160">
-        </div>
-        <script type="text/javascript">
-          function adaptive_start() {
-            document.getElementById('adaptive_image').style.opacity = "1";
+        // Thumbnail videos: play while the row is hovered (tap to toggle on touch screens)
+        var canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+        document.querySelectorAll(".bib-item").forEach(function (item) {
+          var wrap = item.querySelector(".preview-wrap");
+          var video = wrap && wrap.querySelector("video");
+          if (!video) return;
+          function play() {
+            wrap.classList.add("is-playing");
+            var p = video.play();
+            if (p && p.catch) p.catch(function () {});
           }
-
-          function adaptive_stop() {
-            document.getElementById('adaptive_image').style.opacity = "0";
+          function stop() {
+            wrap.classList.remove("is-playing");
+            video.pause();
           }
-          adaptive_stop()
-        </script>
-      </td>
-      <td style="padding:8px;width:80%;vertical-align:middle">
-        <span class="nolinkpapertitle">Development of Adaptive Gripper Enhancing Power Grasp Range and Linearity</span>
-        </a>
-        <br>
-        Issac Rhee, 
-        Chun Soo Kim,
-        Heeyeon Jeong, 
-        Seung Jae Moon,
-        Seunghwan Um, 
-        <strong>Yeong Gwang Son</strong>, 
-        Yong Bum Kim, 
-        Ho Sang Jung, 
-        Hyouk Ryeol Choi
-        <br>
-        <strong><em>IEEE Access</em></strong>, 2024
-        <br>
-        <a href="https://ieeexplore.ieee.org/abstract/document/10583863">paper</a>
-        <p></p>
-        <p>
-          Gripper design that applies a Grasshopper mechanism to improve fingertip movement. It also allows the fingertips to move towards the palm of the gripper after grasping an object, thereby expanding the range of object sizes that can be adaptively grasped.
-        </p>
-      </td>
-    </tr>
-
-
-
-    <tr onmouseout="coas_stop()" onmouseover="coas_start()">
-      <td style="padding:16px;width:20%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='coas_image'><video  width=100% height=100% muted autoplay loop>
-          <source src="images/coas.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='images/coas.png' width="160">
-        </div>
-        <script type="text/javascript">
-          function coas_start() {
-            document.getElementById('coas_image').style.opacity = "1";
+          if (canHover) {
+            item.addEventListener("mouseenter", play);
+            item.addEventListener("mouseleave", stop);
+          } else {
+            wrap.addEventListener("click", function () {
+              wrap.classList.contains("is-playing") ? stop() : play();
+            });
           }
+        });
 
-          function coas_stop() {
-            document.getElementById('coas_image').style.opacity = "0";
-          }
-          coas_stop()
-        </script>
-      </td>
-      <td style="padding:8px;width:80%;vertical-align:middle">
-        <a href="https://github.com/SonYeongGwang/CoAS-Net">
-			<span class="papertitle">CoAS-Net: Context-Aware Suction Network with a Large-Scale Domain Randomized Synthetic Dataset</span>
-        </a>
-        <br>
-        <strong>Yeong Gwang Son</strong>,
-        Tat Hieu Bui,
-        Juyong Hong,
-        Yong Hyeon Kim,
-        Seung Jae Moon,
-        Chun Soo Kim,
-        Issac Rhee, 
-        Hansol Kang, 
-        Hyouk Ryeol Choi
-        <br>
-        <strong><em>IEEE Robotics and Automation Letters (RA-L)</em></strong>, 2024
-        <br>
-        <a href="https://github.com/SonYeongGwang/CoAS-Net">source code & dataset</a>
-        /
-        <a href="https://ieeexplore.ieee.org/abstract/document/10333337">paper</a>
-        <p></p>
-        <p>
-				Unknown object picking in cluttered bin-picking environment with a suction grasp detection neural network trained on a large-scale domain randomized synthetic dataset.
-        </p>
-      </td>
-    </tr>
-
-
-
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <div class="one">
-        <img src='images/sixdof.png' width="160">
-      </div>
-      <script type="text/javascript">
-
-      </script>
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-    <span class="nolinkpapertitle">Deep Learning Based 6-DoF Antipodal Grasp Planning From Point Cloud in Random Bin-Picking Task Using Single-View</span>
-      </a>
-      <br>
-      Tat Hieu Bui,
-      <strong>Yeong Gwang Son</strong>,
-      Seung Jae Moon,
-      Quang Huy Nguyen, 
-      Issac Rhee, 
-      Juyong Hong,
-      Hyouk Ryeol Choi
-      <br>
-      <strong><em>IEEE Robotics and Automation Letters (RA-L)</em></strong>, 2023
-      <br>
-      <a href="https://ieeexplore.ieee.org/abstract/document/10175572/">paper</a>
-      <p></p>
-      <p>
-      An approach for grasping unknown objects in bin-bicking tasks using end-to-end method for 6-DoF antipodal grasps.
-      </p>
-    </td>
-
-
-
-        </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-              <td style="padding:0px">
-                <br>
-                <p style="text-align:right;font-size:small;">
-                  Feel free to download this website's <a href="https://github.com/SonYeongGwang/website">source code</a>. Inspired by <a href="https://github.com/jonbarron/jonbarron_website/"> Jon Barron's website</a>.
-                </p>
-              </td>
-            </tr>
-          </tbody></table>
-        </td>
-      </tr>
-    </table>
+        document.getElementById("year").textContent = new Date().getFullYear();
+      })();
+    </script>
   </body>
 </html>
