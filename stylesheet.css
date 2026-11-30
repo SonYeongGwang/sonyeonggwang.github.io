@@ -10,6 +10,8 @@
   --text: #000000;
   --text-light: #6f6f6f;
   --theme: #b509ac;
+  --theme-tint: rgba(181, 9, 172, 0.06);
+  --panel: #f4f4f5;
   --divider: rgba(0, 0, 0, 0.1);
   --award: #e7415a;
   --footer-bg: #1c1c1d;
@@ -26,6 +28,8 @@ html[data-theme="dark"] {
   --text: #e8e8e8;
   --text-light: #a9a9ad;
   --theme: #2698ba;
+  --theme-tint: rgba(38, 152, 186, 0.14);
+  --panel: #29292b;
   --divider: #424246;
   --award: #ff6b81;
   --footer-bg: #e8e8e8;
@@ -447,6 +451,442 @@ html[data-theme="dark"] #theme-toggle .fa-moon { display: none; }
 
   .nav-links .hide-sm {
     display: none;
+  }
+}
+
+/* ---------- Project pages (projects/*.html) ---------- */
+.project .kicker {
+  margin: 0 0 0.4rem;
+  color: var(--text-light);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.project-meta {
+  margin: 0;
+  color: var(--text-light);
+}
+
+.project .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.project .section {
+  margin-top: 3.25rem;
+}
+
+.project figure {
+  margin: 0;
+}
+
+.project figcaption,
+.project .note,
+.result-table caption {
+  margin-top: 0.6rem;
+  color: var(--text-light);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+/* Full-width 16:9 video */
+.project .media {
+  margin-top: 1.75rem;
+}
+
+.media video,
+.video-row video,
+.run video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  background-color: #000000;
+  box-shadow: var(--shadow);
+}
+
+/* A landscape (16:9) and a portrait (9:16) video in one row at the same height:
+   the column widths follow the aspect ratios, 16/9 : 9/16 = 256 : 81. */
+.video-row {
+  display: grid;
+  grid-template-columns: minmax(0, 256fr) minmax(0, 81fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1.75rem;
+}
+
+.video-row .portrait video {
+  aspect-ratio: 9 / 16;
+}
+
+.lead {
+  max-width: 44rem;
+  margin: 2rem 0 0;
+  font-size: 1.3rem;
+  line-height: 1.45;
+}
+
+/* Two text sections side by side */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 3rem;
+}
+
+/* Two blocks side by side */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.split.top {
+  align-items: start;
+}
+
+.split p:last-child {
+  margin-bottom: 0;
+}
+
+/* Label / value list. Each label sits on the baseline of its value's first line. */
+.specs {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1.25rem;
+  align-items: baseline;
+  margin: 1.25rem 0 0;
+}
+
+.specs dt,
+.label {
+  color: var(--text-light);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.specs dt {
+  white-space: nowrap;
+}
+
+.specs dd {
+  margin: 0;
+}
+
+/* Task phases */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  padding-top: 0.8rem;
+  border-top: 2px solid var(--divider);
+}
+
+.steps h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.steps p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.label {
+  display: block;
+}
+
+/* With vs. without force */
+.compare {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.compare > div {
+  padding-top: 0.8rem;
+  border-top: 2px solid var(--divider);
+}
+
+.compare > .ours {
+  border-top-color: var(--theme);
+}
+
+.compare .ours .label {
+  color: var(--theme);
+}
+
+.compare p {
+  margin: 0.25rem 0 0;
+}
+
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-table caption {
+  caption-side: bottom;
+}
+
+.result-table th,
+.result-table td {
+  padding: 0.55rem 0.75rem 0.55rem 0;
+  border-bottom: 1px solid var(--divider);
+  text-align: left;
+  font-weight: 300;
+}
+
+.result-table th[scope="row"] {
+  white-space: nowrap;
+}
+
+.result-table thead th {
+  color: var(--text-light);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.result-table td.ours,
+.result-table thead th.ours {
+  color: var(--theme);
+  font-weight: 500;
+}
+
+/* Action representations: three small diagrams with a formula and one line each */
+.reps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rep h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.rep h3::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.5em;
+  border-radius: 50%;
+  background-color: var(--text-light);
+}
+
+.rep.accent h3::before {
+  background-color: var(--theme);
+}
+
+.rep svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background-color: var(--panel);
+  color: var(--text-light);
+}
+
+.rep.accent svg {
+  color: var(--theme);
+}
+
+.rep svg .traj {
+  fill: none;
+  stroke: var(--text-light);
+  stroke-width: 2;
+  opacity: 0.3;
+}
+
+.rep svg .arrows {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+.rep svg .target,
+.rep svg .tag {
+  fill: var(--text);
+}
+
+.rep svg .frame {
+  fill: currentColor;
+}
+
+.rep svg .start {
+  fill: var(--panel);
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+
+.rep.accent svg .start {
+  fill: var(--theme);
+  stroke: var(--theme);
+}
+
+.rep svg .tag {
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.rep .formula {
+  margin: 0.8rem 0 0.3rem;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.rep .formula sub,
+.rep .formula sup {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+.rep .formula span {
+  font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 0.95rem;
+  color: var(--text-light);
+}
+
+.rep p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.project .note {
+  margin-bottom: 0;
+}
+
+.project .follow {
+  margin: 1.5rem 0 0;
+}
+
+/* One rollout per row: a video (3) beside a short explanation (2) */
+.runs {
+  display: grid;
+  gap: 2rem;
+  margin-top: 1.25rem;
+}
+
+.run {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.run > div {
+  padding-top: 0.8rem;
+  border-top: 2px solid var(--divider);
+}
+
+.run.accent > div {
+  border-top-color: var(--theme);
+}
+
+.run.accent .label {
+  color: var(--theme);
+}
+
+.run p {
+  margin: 0.25rem 0 0;
+}
+
+.callout {
+  margin: 1.25rem 0 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--theme);
+  border-radius: 0 6px 6px 0;
+  background-color: var(--theme-tint);
+}
+
+/* Line breaking: keep a lone word from dropping onto the last line */
+.project p {
+  text-wrap: pretty;
+}
+
+.project .balance,
+.project .post-title,
+.project .section > h2,
+.project .lead,
+.project .specs dd,
+.project .steps p,
+.project .compare p,
+.project .rep p,
+.project .run p,
+.project .follow,
+.project .note,
+.project figcaption,
+.result-table caption {
+  text-wrap: balance;
+}
+
+@media (max-width: 767.98px) {
+  .split,
+  .two-col,
+  .video-row,
+  .reps,
+  .run {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reps {
+    gap: 2rem;
+  }
+
+  .run {
+    gap: 0.9rem;
+  }
+
+  .run > div {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .split {
+    gap: 1.25rem;
+  }
+
+  .video-row .portrait {
+    width: 100%;
+    max-width: 300px;
+    justify-self: center;
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lead {
+    font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

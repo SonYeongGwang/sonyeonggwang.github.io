@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Force-Aware Physical AI | YeongGwang Son</title>
+    <meta name="author" content="YeongGwang Son">
+    <meta name="description" content="Robot learning beyond vision: force from wrist-mounted AIDIN 6-axis F/T sensors is fed directly into an imitation learning policy on an RB-Y1 humanoid with AIDIN Gen2 hands.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Force-Aware Physical AI: Robot Learning Beyond Vision">
+    <meta property="og:description" content="Force from wrist-mounted AIDIN 6-axis F/T sensors is fed directly into an imitation learning policy, so the robot feels the moment of contact that a camera can barely see.">
+    <meta property="og:image" content="https://sonyeonggwang.github.io/images/force_aware_poster.jpg">
+
+    <!-- Apply the saved (or system) color theme before first paint -->
+    <script>
+      (function () {
+        var theme = null;
+        try { theme = localStorage.getItem("theme"); } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+
+    <!-- Fonts & icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
+
+    <link rel="stylesheet" type="text/css" href="../stylesheet.css">
+  </head>
+
+  <body>
+    <!-- Nav bar: links back to the main page -->
+    <header>
+      <nav class="navbar" aria-label="Main">
+        <div class="container">
+          <ul class="nav-links">
+            <li class="hide-sm"><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#research">Research</a></li>
+            <li><a href="../index.html#awards">Awards</a></li>
+            <li><a href="../index.html#projects">Projects</a></li>
+            <li><a href="../data/cv.pdf" target="_blank" rel="noopener">CV</a></li>
+          </ul>
+          <button id="theme-toggle" type="button" title="Change theme" aria-label="Toggle dark mode">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun"></i>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container project">
+      <header class="post-header">
+        <p class="kicker">Robot Learning Beyond Vision</p>
+        <h1 class="post-title"><span class="first">Force-Aware</span> Physical AI</h1>
+        <p class="project-meta"><a href="https://www.aidinrobotics.co.kr/" target="_blank" rel="noopener">AIDIN ROBOTICS</a> &middot; Showcased live at ROBOT WORLD 2026</p>
+        <div class="links">
+          <a class="btn" href="https://youtu.be/E-TLgK1xUY8" target="_blank" rel="noopener">YouTube</a>
+          <a class="btn" href="#demo">Live Demo</a>
+        </div>
+      </header>
+
+      <!-- Overview video -->
+      <figure class="media">
+        <video controls playsinline preload="metadata" poster="../images/force_aware_poster.jpg">
+          <source src="../images/force_aware_intro.mp4" type="video/mp4">
+        </video>
+      </figure>
+
+      <p class="lead">Today's robots learn from what they see and how they move. But in contact-rich tasks, a camera can barely tell the moment of contact. Force can.</p>
+
+      <!-- Why force / approach: two text columns -->
+      <div class="two-col">
+        <section class="section">
+          <h2>Why force</h2>
+          <p class="balance">When a robot pushes, aligns, or inserts, the image barely changes and the joints barely move at the moment of touch. Without force, a policy can only guess when the job is done.</p>
+        </section>
+
+        <section class="section">
+          <h2>Let the policy feel force</h2>
+          <p>So we feed force from the wrist F/T sensors straight into the imitation learning policy, alongside vision and proprioception.</p>
+          <dl class="specs">
+            <dt>Robot</dt>
+            <dd>RB-Y1 humanoid</dd>
+            <dt>Hands</dt>
+            <dd>AIDIN Gen2 hands</dd>
+            <dt>Wrist sensor</dt>
+            <dd>AIDIN Smart 6-axis F/T Sensor (AFT200)</dd>
+          </dl>
+        </section>
+      </div>
+
+      <!-- Rollout -->
+      <section class="section">
+        <h2>What the robot feels</h2>
+        <p>The task is to grasp a router, carry it to a stack, and stand it upright against the stack.</p>
+        <ol class="steps">
+          <li>
+            <h3>Free motion</h3>
+            <p>Grasp the router and carry it toward the stack. No force yet.</p>
+          </li>
+          <li>
+            <h3>Force detected</h3>
+            <p>The moment the router meets the stack, the F/T sensor feels the force. The policy takes it as input and adapts how it pushes.</p>
+          </li>
+          <li>
+            <h3>Force-guided push</h3>
+            <p>Force builds as the router is pressed upright against the stack. The policy acts on what it feels, not only on what it sees.</p>
+          </li>
+          <li>
+            <h3>Release</h3>
+            <p>Once aligned, the hand lets go and the force drops to zero.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Ablation -->
+      <section class="section">
+        <h2>With vs. without force</h2>
+        <p class="balance">We ran the same task with a policy that has no force input, and measured how long each policy keeps pushing before it releases the router.</p>
+        <div class="split top" style="margin-top: 1.5rem;">
+          <div class="compare">
+            <div>
+              <span class="label">Without force input</span>
+              <p>The robot can't tell the router is already in place, so it keeps pushing.</p>
+            </div>
+            <div class="ours">
+              <span class="label">With force input (ours)</span>
+              <p>It feels just the right push to stand the router upright, then lets go.</p>
+            </div>
+          </div>
+          <table class="result-table">
+            <caption>Time to release: from first touch until the hand lets go.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Trial</th>
+                <th scope="col">Without force</th>
+                <th scope="col" class="ours">With force (ours)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Trial 1</th>
+                <td>5.4 s</td>
+                <td class="ours">2.9 s</td>
+              </tr>
+              <tr>
+                <th scope="row">Trial 2</th>
+                <td>10.6 s</td>
+                <td class="ours">2.9 s</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Live demo -->
+      <section class="section" id="demo">
+        <h2>Live at ROBOT WORLD 2026</h2>
+        <p>We showcased this Force-Aware Humanoid Solution live at ROBOT WORLD 2026, where visitors watched the robot handle every contact on its own, guided by what it feels.</p>
+        <p class="balance">Over the four days of the show, the robot performed <strong>more than 4,000 grasps and line-ups</strong>.</p>
+        <p class="callout"><strong>Out-of-domain for vision, in-domain for force.</strong> The show floor was an out-of-domain environment for the policy: the lighting varied widely, and changes like these can shake the visual features a policy relies on. Force stayed in-domain. Contact with the stack produces the same signal under any lighting.</p>
+
+        <!-- Landscape (16:9) and portrait (9:16) videos side by side at the same height -->
+        <div class="video-row">
+          <figure>
+            <video controls playsinline preload="none" poster="../images/force_aware_demo.jpg">
+              <source src="../images/force_aware_demo.mp4" type="video/mp4">
+            </video>
+          </figure>
+          <figure class="portrait">
+            <video controls muted loop playsinline preload="none" poster="../images/force_aware_timelapse.jpg">
+              <source src="../images/force_aware_timelapse.mp4" type="video/mp4">
+            </video>
+            <figcaption>Time-lapse: the lighting on the table keeps changing color while the robot repeats the task.</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        &copy; Copyright <span id="year">2026</span> YeongGwang Son.
+        <a href="https://github.com/SonYeongGwang/website" target="_blank" rel="noopener">Source code</a>.
+        Inspired by <a href="https://github.com/jonbarron/jonbarron_website/" target="_blank" rel="noopener">Jon Barron's website</a> and the <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="noopener">al-folio</a> theme.
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+
+        // Dark / light toggle
+        document.getElementById("theme-toggle").addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("theme", next); } catch (e) {}
+        });
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+      })();
+    </script>
+  </body>
+</html>

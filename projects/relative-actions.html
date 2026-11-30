@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Relative Actions for Action-Chunking Policies | YeongGwang Son</title>
+    <meta name="author" content="YeongGwang Son">
+    <meta name="description" content="Absolute vs. relative actions for action-chunking policies: a Diffusion Policy trained with 3D-printed dummy hands, deployed on real hands mounted about 180 degrees apart.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Relative Actions for Action-Chunking Policies">
+    <meta property="og:description" content="Same demos, same Diffusion Policy. Written as absolute poses, the actions turn the wrist back toward the demo angle and send the hand toward the top of the box. Written relative to the current pose, they push the box from the side and finish the task.">
+    <meta property="og:image" content="https://sonyeonggwang.github.io/images/relative_action.jpg">
+
+    <!-- Apply the saved (or system) color theme before first paint -->
+    <script>
+      (function () {
+        var theme = null;
+        try { theme = localStorage.getItem("theme"); } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+
+    <!-- Fonts & icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
+
+    <link rel="stylesheet" type="text/css" href="../stylesheet.css">
+  </head>
+
+  <body>
+    <!-- Nav bar: links back to the main page -->
+    <header>
+      <nav class="navbar" aria-label="Main">
+        <div class="container">
+          <ul class="nav-links">
+            <li class="hide-sm"><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#research">Research</a></li>
+            <li><a href="../index.html#awards">Awards</a></li>
+            <li><a href="../index.html#projects">Projects</a></li>
+            <li><a href="../data/cv.pdf" target="_blank" rel="noopener">CV</a></li>
+          </ul>
+          <button id="theme-toggle" type="button" title="Change theme" aria-label="Toggle dark mode">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun"></i>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container project">
+      <header class="post-header">
+        <p class="kicker">Action Representation</p>
+        <h1 class="post-title"><span class="first">Relative</span> Actions for Action-Chunking Policies</h1>
+        <p class="project-meta">Diffusion Policy on a dual-arm robot &middot; 2025</p>
+      </header>
+
+      <!-- Side-by-side comparison, 0 to 7.9 s in real time -->
+      <figure class="media">
+        <video controls muted loop playsinline preload="metadata" poster="../images/relative_action_compare.jpg" aria-label="Absolute and relative actions side by side on the real hands">
+          <source src="../images/relative_action_compare.mp4" type="video/mp4">
+        </video>
+      </figure>
+
+      <p class="lead">Same demos, same Diffusion Policy, same start pose. The only difference is how each action is written: as an absolute pose, or relative to where the robot is now.</p>
+
+      <!-- The three representations -->
+      <section class="section">
+        <h2>Three ways to write an action chunk</h2>
+        <p class="balance">Policies such as ACT, Diffusion Policy, and &pi;<sub>0</sub> predict a chunk of future actions at once. What differs is the reference each action in the chunk is written against.</p>
+
+        <ol class="reps">
+          <li class="rep">
+            <h3>Absolute</h3>
+            <svg viewBox="0 0 544 304" role="img" aria-label="Four arrows from a fixed frame W, one to each target in the chunk">
+              <defs>
+                <marker id="arrow-abs" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M0 0 10 5 0 10z" fill="currentColor"/>
+                </marker>
+              </defs>
+              <path class="traj" d="M151 238C180 218 205 198 234 183C265 167 292 146 321 141C352 136 378 156 408 151C440 146 470 118 495 93"/>
+              <g class="arrows" marker-end="url(#arrow-abs)">
+                <path d="M440 256 252.9 189.7"/>
+                <path d="M440 256 335.4 154.9"/>
+                <path d="M440 256 413.8 170.1"/>
+                <path d="M440 256 488.6 112"/>
+              </g>
+              <rect class="frame" x="433" y="249" width="14" height="14" rx="2"/>
+              <text class="tag" x="456" y="266">W</text>
+              <g class="target"><circle cx="234" cy="183" r="5"/><circle cx="321" cy="141" r="5"/><circle cx="408" cy="151" r="5"/><circle cx="495" cy="93" r="5"/></g>
+              <circle class="start" cx="151" cy="238" r="8"/>
+              <text class="tag" x="138" y="280"><tspan font-style="italic">T</tspan><tspan dy="6" font-size="18">0</tspan></text>
+            </svg>
+            <p class="formula"><i>a<sub>k</sub></i> = <i>T<sub>k</sub></i> <span>(in frame <i>W</i>)</span></p>
+            <p>Every target is a pose in one fixed base frame. It breaks when that frame shifts between data and deployment.</p>
+          </li>
+
+          <li class="rep">
+            <h3>Delta</h3>
+            <svg viewBox="0 0 544 304" role="img" aria-label="Four arrows chained from each target to the next">
+              <defs>
+                <marker id="arrow-delta" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M0 0 10 5 0 10z" fill="currentColor"/>
+                </marker>
+              </defs>
+              <path class="traj" d="M151 238C180 218 205 198 234 183C265 167 292 146 321 141C352 136 378 156 408 151C440 146 470 118 495 93"/>
+              <g class="arrows" marker-end="url(#arrow-delta)">
+                <path d="M160.2 231.9 217.3 194"/>
+                <path d="M242.1 179.1 303 149.7"/>
+                <path d="M329.9 142 388.1 148.7"/>
+                <path d="M415.5 146 478.4 104.1"/>
+              </g>
+              <g class="target"><circle cx="234" cy="183" r="5"/><circle cx="321" cy="141" r="5"/><circle cx="408" cy="151" r="5"/><circle cx="495" cy="93" r="5"/></g>
+              <circle class="start" cx="151" cy="238" r="8"/>
+              <text class="tag" x="138" y="280"><tspan font-style="italic">T</tspan><tspan dy="6" font-size="18">0</tspan></text>
+            </svg>
+            <p class="formula"><i>a<sub>k</sub></i> = <i>T</i><sub><i>k</i>&minus;1</sub><sup>&minus;1</sup> <i>T<sub>k</sub></i></p>
+            <p>Every target is relative to the previous step, so errors add up along the chunk.</p>
+          </li>
+
+          <li class="rep accent">
+            <h3>Relative</h3>
+            <svg viewBox="0 0 544 304" role="img" aria-label="Four arrows from the pose at inference start, one to each target in the chunk">
+              <defs>
+                <marker id="arrow-rel" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M0 0 10 5 0 10z" fill="currentColor"/>
+                </marker>
+              </defs>
+              <path class="traj" d="M151 238C180 218 205 198 234 183C265 167 292 146 321 141C352 136 378 156 408 151C440 146 470 118 495 93"/>
+              <g class="arrows" marker-end="url(#arrow-rel)">
+                <path d="M151 238 217.3 194"/>
+                <path d="M151 238 303.6 150.9"/>
+                <path d="M151 238 389.1 157.4"/>
+                <path d="M151 238 476.6 100.8"/>
+              </g>
+              <g class="target"><circle cx="234" cy="183" r="5"/><circle cx="321" cy="141" r="5"/><circle cx="408" cy="151" r="5"/><circle cx="495" cy="93" r="5"/></g>
+              <circle class="start" cx="151" cy="238" r="8"/>
+              <text class="tag" x="138" y="280"><tspan font-style="italic">T</tspan><tspan dy="6" font-size="18">0</tspan></text>
+            </svg>
+            <p class="formula"><i>a<sub>k</sub></i> = <i>T</i><sub>0</sub><sup>&minus;1</sup> <i>T<sub>k</sub></i></p>
+            <p>Every target is relative to the pose at inference start. No global frame, and nothing adds up.</p>
+          </li>
+        </ol>
+        <p class="note"><i>T</i><sub>0</sub>: end-effector pose when the chunk is predicted. Dots: the targets in one chunk.</p>
+
+        <p class="follow">Moving from one to another needs no change to the network. Poses are converted before training, and the predictions are converted back before they reach the robot. Here both the actions and the states use the relative form.</p>
+      </section>
+
+      <!-- Setup: what differs between the demos and deployment -->
+      <section class="section">
+        <h2>Dummy hands in the demos, real hands at deployment</h2>
+        <p>The demos for a dual-arm box-pushing task were teleoperated with 3D-printed dummy hands. The policy then ran on real hands, which sit about 180&deg; apart from the dummy hands around the wrist axis. For the same hand pose, the wrist is about 180&deg; away from where it was in every demo.</p>
+        <figure class="media">
+          <video controls muted playsinline preload="none" poster="../images/relative_action_wrist_180.jpg" aria-label="The dummy hand from the demos overlaid on the real hand, then turned 180 degrees about the wrist axis">
+            <source src="../images/relative_action_wrist_180.mp4" type="video/mp4">
+          </video>
+          <figcaption>The dummy hand from a data-collection frame, overlaid on the real hand at deployment start.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Result: one annotated rollout per representation -->
+      <section class="section">
+        <h2>What each policy does</h2>
+        <div class="runs">
+          <div class="run">
+            <video controls muted playsinline preload="none" poster="../images/relative_action_absolute_annotated.jpg" aria-label="Rollout with absolute actions, annotated">
+              <source src="../images/relative_action_absolute_annotated.mp4" type="video/mp4">
+            </video>
+            <div>
+              <span class="label">Absolute actions</span>
+              <p>Each target is a pose in the robot base frame, so the first chunk pulls the wrist toward its angle in the demos. It turns about 90&deg; within two seconds. By 2.6&nbsp;s the fingertips are just above the box top, where we stopped the policy.</p>
+            </div>
+          </div>
+          <div class="run accent">
+            <video controls muted playsinline preload="none" poster="../images/relative_action_relative_annotated.jpg" aria-label="Rollout with relative actions, annotated">
+              <source src="../images/relative_action_relative_annotated.mp4" type="video/mp4">
+            </video>
+            <div>
+              <span class="label">Relative actions</span>
+              <p>Each target is a motion from the pose the hand already has, so nothing pulls the wrist back. It keeps its orientation and pushes the side of the box to the center. The other hand then takes over, and both arms return to the start.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Published comparisons -->
+      <section class="section">
+        <h2>The same trend in other work</h2>
+        <div class="split top" style="margin-top: 1.25rem;">
+          <table class="result-table">
+            <caption><a href="https://arxiv.org/abs/2402.10329" target="_blank" rel="noopener">UMI</a> (Chi et al., RSS 2024): cup arrangement, 20 episodes per action representation.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Actions</th>
+                <th scope="col">Success</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Absolute</th>
+                <td>5 / 20</td>
+              </tr>
+              <tr>
+                <th scope="row">Delta</th>
+                <td>16 / 20</td>
+              </tr>
+              <tr>
+                <th scope="row">Relative</th>
+                <td class="ours">20 / 20</td>
+              </tr>
+            </tbody>
+          </table>
+          <table class="result-table">
+            <caption><a href="https://arxiv.org/abs/2602.23408" target="_blank" rel="noopener">Feng et al.</a> (arXiv 2026): overall average score in their Table&nbsp;1, over real and simulated tasks. Relative is their chunk-wise delta, written against the state at the start of the chunk.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Policy, action space</th>
+                <th scope="col">Absolute</th>
+                <th scope="col" class="ours">Relative</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">ACT, end-effector</th>
+                <td>63.4</td>
+                <td class="ours">78.4</td>
+              </tr>
+              <tr>
+                <th scope="row">ACT, joint</th>
+                <td>71.2</td>
+                <td class="ours">79.7</td>
+              </tr>
+              <tr>
+                <th scope="row">Diffusion Policy, end-effector</th>
+                <td>71.9</td>
+                <td class="ours">82.9</td>
+              </tr>
+              <tr>
+                <th scope="row">Diffusion Policy, joint</th>
+                <td>79.6</td>
+                <td class="ours">88.0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        &copy; Copyright <span id="year">2026</span> YeongGwang Son.
+        <a href="https://github.com/SonYeongGwang/website" target="_blank" rel="noopener">Source code</a>.
+        Inspired by <a href="https://github.com/jonbarron/jonbarron_website/" target="_blank" rel="noopener">Jon Barron's website</a> and the <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="noopener">al-folio</a> theme.
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+
+        // Dark / light toggle
+        document.getElementById("theme-toggle").addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("theme", next); } catch (e) {}
+        });
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+      })();
+    </script>
+  </body>
+</html>

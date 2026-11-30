@@ -100,8 +100,7 @@
               <div class="periodical"><em>arXiv preprint</em>, 2026</div>
               <p class="summary">Diffusion Policy for task execution, RMPflow avoidance driven by robot-mounted capacitive proximity sensors, and a Latent Policy Barrier trained on human-guided recovery data, allowing a manipulator to avoid people and obstacles, including occluded and transparent ones, and resume its task in shared workspaces.</p>
               <div class="links">
-                <!-- When the arXiv version is live, point this to https://arxiv.org/abs/XXXX.XXXXX and rename the label to "arXiv". -->
-                <a class="btn" href="https://interactive-diffusion-policy.github.io/assets/interactive-diffusion-policy.pdf" target="_blank" rel="noopener">Paper</a>
+                <a class="btn" href="https://arxiv.org/abs/2611.36128" target="_blank" rel="noopener">Paper</a>
                 <a class="btn" href="https://interactive-diffusion-policy.github.io/" target="_blank" rel="noopener">Project Page</a>
               </div>
             </div>
@@ -288,6 +287,45 @@
       <section class="section" id="projects">
         <h2>Projects</h2>
         <ol class="bibliography">
+
+          <li class="bib-item">
+            <div class="bib-preview">
+              <!-- Hover: the intro video from the first robot footage (28.5 s) to the end, 640 x 360. -->
+              <span class="preview-wrap" title="Hover to play">
+                <img src="images/force_aware.jpg" alt="Force-aware manipulation: a humanoid robot hand pressing a router upright against a stack, with the measured force plotted" loading="lazy">
+                <video muted loop playsinline preload="none"><source src="images/force_aware.mp4" type="video/mp4"></video>
+                <span class="preview-play" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div class="bib-body">
+              <div class="title">Force-Aware Physical AI: Robot Learning Beyond Vision</div>
+              <div class="periodical"><em>AIDIN ROBOTICS</em>, 2026</div>
+              <p class="summary">Force from wrist-mounted AIDIN 6-axis F/T sensors (AFT200) is fed directly into an imitation learning policy, alongside vision and proprioception, on an RB-Y1 humanoid with AIDIN Gen2 hands. A vision-only policy cannot tell that a router is already in place and keeps pushing; with force, the robot feels just the right push to stand it upright, then lets go. Showcased live at ROBOT WORLD 2026 with more than 4,000 grasps and line-ups over four days, under widely varying lighting that was out-of-domain for vision while force stayed in-domain.</p>
+              <div class="links">
+                <a class="btn" href="projects/force-aware-physical-ai.html">Project Page</a>
+                <a class="btn" href="https://youtu.be/E-TLgK1xUY8" target="_blank" rel="noopener">Video</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="bib-item">
+            <div class="bib-preview">
+              <!-- Hover: absolute and relative rollouts side by side, 0 to 7.9 s in real time, 640 x 360. -->
+              <span class="preview-wrap" title="Hover to play">
+                <img src="images/relative_action.jpg" alt="Absolute vs. relative actions: the same Diffusion Policy on real robot hands, side by side" loading="lazy">
+                <video muted loop playsinline preload="none"><source src="images/relative_action.mp4" type="video/mp4"></video>
+                <span class="preview-play" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div class="bib-body">
+              <div class="title">Relative Actions for Action-Chunking Policies</div>
+              <div class="periodical"><em>Case study</em>, 2025</div>
+              <p class="summary">A Diffusion Policy trained on demos recorded with 3D-printed dummy hands was deployed on real hands mounted about 180&deg; apart around the wrist axis. With absolute actions, the policy turned the wrist back toward the demo angle and brought the hand down toward the top of the box, where we stopped it. With every action in a chunk written relative to the end-effector pose at inference start, the same demos and the same policy completed the dual-arm push.</p>
+              <div class="links">
+                <a class="btn" href="projects/relative-actions.html">Project Page</a>
+              </div>
+            </div>
+          </li>
 
           <!-- Template: remove the comment markers and fill in.
                Thumbnail: any image works (cropped to the 280 x 157 frame); add a <video> + .preview-play to play on hover.
