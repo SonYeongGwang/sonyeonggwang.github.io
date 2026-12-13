@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Corner-Grasp combines multi-action grasp detection with active gripper adaptation, so a suction-finger gripper can pick objects at the walls and corners of a cluttered bin.">
+  <meta name="author" content="Yeong Gwang Son">
+  <meta name="author" content="Seunghwan Um">
+  <meta name="author" content="Juyong Hong">
+  <meta name="author" content="Hyouk Ryeol Choi">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Corner-Grasp: Multi-Action Grasp Detection and Active Gripper Adaptation for Grasping in Cluttered Environments">
+  <meta property="og:description" content="One network detects suction and finger grasps from a single RGB-D image, and the gripper moves its own joints out of the way of bin walls and corners.">
+  <meta property="og:image" content="https://sonyeonggwang.github.io/corner-grasp/assets/bin-picking-thumb.jpg">
+  <meta name="color-scheme" content="light"><meta name="theme-color" content="#ffffff">
+  <title>Corner-Grasp: Multi-Action Grasp Detection and Active Gripper Adaptation for Grasping in Cluttered Environments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;600&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<section class="hero-block"><div class="wrap">
+  <a class="institution-lockup" href="https://mecha.skku.ac.kr/roboticsinnovatory/index.do" target="_blank" rel="noopener" aria-label="Robotics Innovatory at Sungkyunkwan University">
+    <img src="skku-robotics-innovatory-logo.png" width="344" height="74" alt="Robotics Innovatory, Sungkyunkwan University">
+  </a>
+  <h1 class="publication-title">Corner-Grasp</h1>
+  <h2 class="publication-subtitle">Multi-Action Grasp Detection and Active Gripper Adaptation for Grasping in Cluttered Environments</h2>
+  <ul class="publication-authors" aria-label="Authors">
+    <li><a href="https://sonyeonggwang.github.io/" target="_blank" rel="noopener">Yeong Gwang Son</a>,</li>
+    <li><a href="https://r-ush.github.io/" target="_blank" rel="noopener">Seunghwan Um</a>,</li>
+    <li>Juyong Hong,</li>
+    <li>Hyouk Ryeol Choi</li>
+  </ul>
+  <div class="publication-affiliation"><span>Department of Mechanical Engineering</span>&nbsp;· <span>Sungkyunkwan University</span></div>
+  <p class="publication-venue"><i>Autonomous Robots</i>, 2026 (accepted)</p>
+  <div class="publication-links">
+    <a class="publication-link" href="https://arxiv.org/abs/2504.01861" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Paper</span></a>
+    <a class="publication-link" href="assets/supplementary-video.mp4" data-open-media data-title="Corner-Grasp supplementary video" data-poster="assets/supplementary-video-thumb.jpg" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg><span>Video</span></a>
+  </div>
+</div></section>
+
+<section class="teaser" aria-label="Highlight video"><div class="wrap">
+  <div class="media-frame hero-frame">
+    <video id="hero-video" src="assets/bin-picking.mp4" poster="assets/bin-picking-thumb.jpg" controls muted loop playsinline preload="metadata" aria-label="The robot clearing a cluttered bin, including objects at its walls and corners, at 4 times recorded speed"></video>
+  </div>
+  <p class="teaser-note">Bin picking in clutter (4× speed).</p>
+  <p class="tldr">One network detects suction and finger grasps; the gripper then moves its own joints <i>out of the way</i> of bin walls and corners.</p>
+  <details class="analysis-disclosure full-video">
+    <summary>Watch the full supplementary video</summary>
+    <div class="media-frame"><video id="full-video" src="assets/supplementary-video.mp4" poster="assets/supplementary-video-thumb.jpg" controls muted playsinline preload="none" aria-label="Full Corner-Grasp supplementary video"></video></div>
+    <div class="video-chapters" role="group" aria-label="Full video chapters">
+      <button class="video-action" type="button" data-video-time="0">Overview</button>
+      <button class="video-action" type="button" data-video-time="15.05">Table-top and bin picking</button>
+      <button class="video-action" type="button" data-video-time="60.79">Generalization</button>
+      <button class="video-action" type="button" data-video-time="89.13">Grasp fusion</button>
+    </div>
+  </details>
+</div></section>
+
+<section class="section" id="abstract"><div class="wrap">
+  <h2 class="title">Abstract</h2>
+  <div class="abstract">
+    <p>Robotic grasping is an essential capability, playing a critical role in enabling robots to physically interact with their surroundings. Despite extensive research, challenges remain due to the diverse shapes and properties of target objects, inaccuracies in sensing, and potential collisions with the environment. In this work, we propose a method for effectively grasping in cluttered bin-picking environments where these challenges intersect. We utilize a multi-functional gripper that combines both suction and finger grasping to handle a wide range of objects. We also present an active gripper adaptation strategy to minimize collisions between the gripper hardware and the surrounding environment by actively leveraging the reciprocating suction cup and reconfigurable finger motion. To fully utilize the gripper's capabilities, we built a neural network that detects suction and finger grasp points from a single input RGB-D image. This network is trained using a larger-scale synthetic dataset generated from simulation. In addition to this, we propose an efficient approach to constructing a real-world dataset that facilitates grasp point detection on various objects with diverse characteristics. Experiment results show that the proposed method can grasp objects in cluttered bin-picking scenarios and prevent collisions with environmental constraints such as a corner of the bin.</p>
+  </div>
+  <figure class="paper-figure overview-figure">
+    <button class="figure-open" type="button" aria-label="Enlarge system overview"><img src="assets/paper-overview.jpg" width="1600" height="1081" alt="System overview: multi-action grasp detection and active gripper adaptation" loading="lazy"></button>
+    <figcaption>System overview. Suction and finger grasps are detected from a single RGB-D image, and where a collision with the bin is expected, the gripper rotates its fingers and extends its suction cup.</figcaption>
+  </figure>
+</div></section>
+
+<!-- Below the abstract: a heading, then figures and videos, each with a short caption saying what it shows. No body text and no result tables. -->
+<section class="section" id="gripper"><div class="wrap">
+  <h2 class="title">Active Gripper Adaptation</h2>
+  <figure class="paper-figure">
+    <button class="figure-open" type="button" aria-label="Enlarge gripper adaptations"><img src="assets/paper-gripper-adaptations.jpg" width="1600" height="893" alt="Gripper adaptations: reciprocating suction cup and finger reconfiguration" loading="lazy"></button>
+    <figcaption>Gripper adaptations in a bin. (a) The suction cup extends so that the gripper stays clear of the walls and nearby objects. (b) The fingers rotate to avoid the walls in a corner.</figcaption>
+  </figure>
+  <div class="figure-pair">
+    <figure class="paper-figure">
+      <button class="figure-open" type="button" aria-label="Enlarge pushing motion"><img src="assets/paper-push.jpg" width="1009" height="628" alt="Pushing motion before a finger grasp" loading="lazy"></button>
+      <figcaption>Pushing motion. (a) The gripper pushes the object toward the center of the bin, and (b) grasps it with the fingers once there is enough space.</figcaption>
+    </figure>
+    <figure class="paper-figure">
+      <button class="figure-open" type="button" aria-label="Enlarge electromagnetic grasping"><img src="assets/paper-magnet.jpg" width="1600" height="916" alt="Electromagnetic grasping for metallic objects" loading="lazy"></button>
+      <figcaption>Electromagnetic grasping. For a metallic object, the gripper picks up an electromagnetic holder with its suction cup and lifts the object with it.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="section" id="detection"><div class="wrap">
+  <h2 class="title">Multi-Action Grasp Detection</h2>
+  <figure class="paper-figure">
+    <button class="figure-open" type="button" aria-label="Enlarge network architecture"><img src="assets/paper-network.jpg" width="1241" height="676" alt="Multi-action grasp detection network" loading="lazy"></button>
+    <figcaption>Network architecture. RGB and depth trunks extract shared features, and three heads predict the suction, finger, and grasp-angle affordance maps.</figcaption>
+  </figure>
+  <div class="subsection">
+    <h3 class="subhead">Dataset</h3>
+    <figure class="film">
+      <div class="media-frame"><video src="assets/synthetic-data-generation.mp4" poster="assets/synthetic-data-generation-thumb.jpg" controls muted playsinline preload="none" aria-label="How the synthetic training data are generated and labeled in Isaac Sim"></video></div>
+      <figcaption>Synthetic data generation in Isaac Sim. Objects are dropped into a bin, the scene is randomized and captured as RGB-D images, and the suction, finger, and grasp-angle labels are computed from the known meshes and poses.</figcaption>
+    </figure>
+    <figure class="paper-figure">
+      <button class="figure-open" type="button" aria-label="Enlarge dataset labels"><img src="assets/paper-labels.jpg" width="1600" height="1058" alt="Suction, finger, and grasp-angle labels for synthetic and real-world images" loading="lazy"></button>
+      <figcaption>Suction, finger, and grasp-angle labels for synthetic images (top two rows) and real-world images (bottom two rows).</figcaption>
+    </figure>
+    <div class="figure-pair">
+      <figure class="paper-figure">
+        <button class="figure-open" type="button" aria-label="Enlarge real-world data capture"><img src="assets/paper-real-data-capture.jpg" width="1009" height="748" alt="Real-world data capture with varied camera poses" loading="lazy"></button>
+        <figcaption>Real-world data capture. (a) The wrist camera views the same scene from varied poses, giving (b) RGB and depth images from different viewpoints.</figcaption>
+      </figure>
+      <figure class="paper-figure">
+        <button class="figure-open" type="button" aria-label="Enlarge label propagation"><img src="assets/paper-real-data-labels.jpg" width="1800" height="853" alt="Suction labels propagated across camera poses" loading="lazy"></button>
+        <figcaption>Label propagation. Suction labels made on one image are re-projected to the other camera poses of the same scene.</figcaption>
+      </figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="section" id="experiments"><div class="wrap">
+  <h2 class="title">Real-Robot Experiments</h2>
+  <figure class="paper-figure">
+    <button class="figure-open" type="button" aria-label="Enlarge grasp selection sequence"><img src="assets/paper-grasp-sequence.jpg" width="2200" height="792" alt="Grasp predictions and their execution while clearing a bin" loading="lazy"></button>
+    <figcaption>Grasp selection while clearing a bin. Top: predicted affordance maps with the selected grasp. Bottom: the executed suction grasp, magnetic grasp, push, and finger grasp.</figcaption>
+  </figure>
+  <div class="subsection">
+    <h3 class="subhead">Generalization</h3>
+    <div class="video-grid two">
+      <article class="video-card robot-card">
+        <div class="card-heading"><h3>Different bin</h3><span class="video-label">4× speed</span></div>
+        <video src="assets/generalization-bin.mp4" poster="assets/generalization-bin-thumb.jpg" controls muted loop playsinline preload="none" aria-label="Bin picking from a red bin"></video>
+        <div class="card-body"><p>The same system picking from a red bin.</p></div>
+      </article>
+      <article class="video-card robot-card">
+        <div class="card-heading"><h3>Different bin and table</h3><span class="video-label">4× speed</span></div>
+        <video src="assets/generalization-table.mp4" poster="assets/generalization-table-thumb.jpg" controls muted loop playsinline preload="none" aria-label="Bin picking from a gray bin on a dark table"></video>
+        <div class="card-body"><p>The same system picking from a gray bin on a dark table.</p></div>
+      </article>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap footer-inner">
+  <nav class="footer-nav" aria-label="Page sections">
+    <a href="#gripper">Gripper</a><a href="#detection">Detection</a><a href="#experiments">Experiments</a>
+  </nav>
+  <p>Corner-Grasp</p>
+  <p class="footer-links"><a href="https://mecha.skku.ac.kr/roboticsinnovatory/index.do" target="_blank" rel="noopener">Robotics Innovatory · Sungkyunkwan University</a><a href="#main">Back to top ↑</a></p>
+</div></footer>
+<dialog id="viewer"><div class="dialog-bar"><span id="dialog-title"></span><button id="close-viewer" type="button" aria-label="Close media viewer">Close ×</button></div><div id="dialog-media"></div><div class="dialog-caption"><p id="dialog-caption"></p><a id="dialog-download" class="button" download>Download ↓</a></div></dialog>
+</body>
+</html>
